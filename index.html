@@ -915,7 +915,7 @@
       <div class="video-wrap">
         <div class="polaroid vframe">
           <div class="tape"></div>
-          <video id="mem-video" playsinline controls preload="metadata"></video>
+          <video id="mem-video" playsinline muted controls controlslist="nodownload noplaybackrate" preload="metadata"></video>
           <div class="cap"></div>
         </div>
       </div>
@@ -1427,9 +1427,7 @@ seseorang yang senang kamu ada 💕`;
     const btn = document.getElementById('btn-after-photos');
     if (memoryVideoSrc) btn.textContent = 'Lanjut ke Video Kenangan →';
     const v = document.getElementById('mem-video');
-    v.addEventListener('play', pauseBg);
-    v.addEventListener('pause', resumeBg);
-    v.addEventListener('ended', resumeBg);
+    v.muted = true; // suara video dimatikan, lagu Home tetap berjalan
   })();
 
   function nextFromMemories() {

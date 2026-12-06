@@ -1012,17 +1012,35 @@ seseorang yang senang kamu ada 💕`;
     const el = document.getElementById('typed-text');
     const cursor = document.getElementById('cursor');
     const box = document.getElementById('message-box');
+    const scroller = document.querySelector('.card-scroll');
     let i = 0;
     const speed = 26;
+
+    // ikut turun mengikuti ketikan; berhenti sebentar kalau kamu menggulir sendiri
+    let userHold = false, holdTimer = null;
+    ['touchstart', 'wheel', 'pointerdown'].forEach((ev) =>
+      scroller.addEventListener(ev, () => {
+        userHold = true;
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(() => { userHold = false; }, 2500);
+      }, { passive: true })
+    );
+    function followTyping() {
+      if (userHold) return;
+      const target = scroller.scrollHeight - scroller.clientHeight;
+      const gap = target - scroller.scrollTop;
+      if (gap > 0.5) scroller.scrollTop += gap > 3 ? gap * 0.5 : gap;
+    }
 
     function type() {
       if (i < fullMessage.length) {
         el.textContent += fullMessage.charAt(i);
         i++;
-        box.scrollTop = box.scrollHeight;
+        followTyping();
         setTimeout(type, speed);
       } else {
         cursor.style.display = 'none';
+        scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
         document.getElementById('btn-next').classList.add('show');
         burstConfetti(50, undefined, window.innerHeight * 0.3);
       }
